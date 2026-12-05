@@ -25,6 +25,11 @@ Usage
 
 The prompt and decoding settings are the ones reported in the Methods section:
 exact transcription, line breaks preserved, greedy decoding, temperature 0.
+
+Reliability note: Qwen3-VL can return a page in all caps. p.31 in the report
+is one example: the page came back in all caps, which gives a case-sensitive
+CER of 76.61% but only 2.51% with --casefold. This script saves the raw
+output and does not normalise case.
 """
 
 from __future__ import annotations

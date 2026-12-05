@@ -22,6 +22,10 @@ Pass --exclude "" to keep all pages.
 Normalisation is deliberately simple and visible in normalize(): Unicode
 NFKC, curly quotes and dashes folded to ASCII, whitespace collapsed. Change
 it here if your gold standard uses a different convention.
+
+Qwen3-VL sometimes returns a page in all caps (p.31 in the report is one
+example). That is a formatting difference, not a transcription failure.
+Pass --casefold if you want to ignore case when scoring.
 """
 
 from __future__ import annotations
@@ -79,6 +83,8 @@ def main() -> None:
     ap.add_argument("--gold", required=True, type=Path, help="Directory of manual gold transcriptions.")
     ap.add_argument("--out", required=True, type=Path, help="Where to write the CSV.")
     ap.add_argument("--exclude", default="11,31,59", help="Pages left out of the aggregate, comma separated.")
+    ap.add_argument("--casefold", action="store_true",
+                    help="Lowercase both texts before scoring, so case differences do not count.")
     args = ap.parse_args()
 
     excluded = {int(x) for x in args.exclude.split(",") if x.strip()}
@@ -95,6 +101,9 @@ def main() -> None:
 
         reference = normalize(gold_path.read_text(encoding="utf-8"))
         hypothesis = normalize(ocr_path.read_text(encoding="utf-8"))
+        if args.casefold:
+            reference = reference.lower()
+            hypothesis = hypothesis.lower()
 
         ref_chars = len(reference)
         hyp_chars = len(hypothesis)

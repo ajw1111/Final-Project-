@@ -27,6 +27,10 @@ Usage
 The load call looks fussy, but it is the one that works for this MLX port:
 DeepSeek-OCR ships a custom processor (DeepseekOCRProcessor), and the loader
 needs the same arguments as `python -m mlx_vlm.generate`.
+
+Reliability note: model output can vary between runs. This script saves the
+raw output; scoring is done separately by score_deepseek_ocr.py. Use
+--casefold there if case differences should not count.
 """
 
 from __future__ import annotations
